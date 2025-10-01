@@ -25,7 +25,8 @@ const CreateJobModal = ({ openModal, setOpenModal, selectedItem }: IProps) => {
   const [keywords, setKeywords] = useState<string[]>([])
   const [loading, setLoading] = useState(false)
   const [category, setCategory] = useState('')
-  const [categoryData, setCategoryData] = useState<ICategory[]>([])
+  //const [categoryData, setCategoryData] = useState<ICategory[]>([])
+  const categories = ['IT', 'Marketing', 'Finance', 'HR', 'Sales']
 
   const modalRef = useRef() as React.MutableRefObject<HTMLDivElement>
 
@@ -156,14 +157,15 @@ const CreateJobModal = ({ openModal, setOpenModal, selectedItem }: IProps) => {
     return () => document.removeEventListener('mousedown', checkIfClickedOutside)
   }, [openModal])
 
-  useEffect(() => {
-    const fetchCategory = async() => {
-      const res = await getDataAPI('category')
-      setCategoryData(res.data.categories)
-    }
+  // useEffect(() => {
+  //   const fetchCategory = async() => {
+  //     const res = await getDataAPI('category')
+  //     console.log("categories",res);
+  //     setCategoryData(res.data.categories)
+  //   }
 
-    fetchCategory()
-  }, [])
+  //   fetchCategory()
+  // }, [])
 
   useEffect(() => {
     if (Object.keys(selectedItem).length > 0) {
@@ -208,11 +210,9 @@ const CreateJobModal = ({ openModal, setOpenModal, selectedItem }: IProps) => {
               <label htmlFor='category' className='text-sm'>Category</label>
               <select name='category' id='category' value={category} onChange={e => setCategory(e.target.value)} className='outline-0 border border-gray-300 mt-3 text-sm rounded-md w-full px-2 h-10 bg-white'>
                 <option value=''>- Category -</option>
-                {
-                  categoryData.map(item => (
-                    <option key={item._id} value={item._id}>{item.name}</option>
-                  ))
-                }
+                {categories.map((cat, idx) => (
+                  <option key={idx} value={cat}>{cat}</option>
+                ))}
               </select>
             </div>
             <div className='mb-6'>

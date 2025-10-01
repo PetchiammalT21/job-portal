@@ -16,6 +16,7 @@ const handler = async(req: NextApiRequest, res: NextApiResponse) => {
   if (!isAuthorize) return
 
   const findJob = await Job.findOne({ organization: isAuthorize._id, _id: req.query.id })
+  console.log("jobid",findJob)
   if (!findJob)
     return res.status(404).json({ msg: `Job with ID ${req.query.id} not found within this organization` })
 

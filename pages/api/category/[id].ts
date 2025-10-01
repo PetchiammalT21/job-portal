@@ -5,6 +5,7 @@ import Category from './../../../models/Category'
 
 const handler = async(req: NextApiRequest, res: NextApiResponse) => {
   const user = await isAuthenticated(req, res)
+  console.log("user",user)
   if (!user) return
 
   const isAuthorize = await authorizeRoles(user._id, res, 'admin')
@@ -14,8 +15,11 @@ const handler = async(req: NextApiRequest, res: NextApiResponse) => {
   const findCategory = await Category.findById(categoryId)
   if (!findCategory)
     return res.status(404).json({ msg: `Category with ID ${categoryId} not found.` })
-
+  console.log("mehtod",req.method)
   switch (req.method) {
+    case 'GET':
+
+  return res.status(200).json({ category: findCategory });
     case 'PATCH':
       const { name, image } = req.body
       if (!name || !image)

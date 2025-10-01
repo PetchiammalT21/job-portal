@@ -13,6 +13,32 @@ import Footer from './../../components/general/Footer'
 import Navbar from './../../components/general/Navbar'
 import Loader from './../../components/general/Loader'
 
+const PROVINCE_DATA = [
+  {
+    "province": "Province A",
+    "cities": [
+      {
+        "city": "City A1",
+        "districts": ["District A1-1","District A1-2"]
+      },
+      {
+        "city": "City A2",
+        "districts": ["District A2-1", "District A2-2"]
+      }
+    ]
+  },
+  {
+    "province": "Province B",
+    "cities": [
+      {
+        "city": "City B1",
+        "districts": ["District B1-1", "District B1-2"]
+      }
+    ]
+  }
+];
+
+
 const Organization = () => {
   const [provinceData, setProvinceData] = useState<IProvinceData[]>([])
   const [cityData, setCityData] = useState<ICityData[]>([])
@@ -163,8 +189,56 @@ const Organization = () => {
 
     register({ ...organizationData, description }, avatar, dispatch)
   }
-
   useEffect(() => {
+    setProvinceData(PROVINCE_DATA.map((item) => ({ id: item.province, nama: item.province })))
+  }, [])
+ 
+  useEffect(() => {
+    const getCityData = () => {
+      const provinceData = PROVINCE_DATA.find((p) => p.province === organizationData.province);
+      if (provinceData) {
+        setCityData(provinceData.cities.map((c) => ({
+          id: c.city,
+           nama: c.city,
+          id_provinsi: provinceData.province
+        })))
+      }
+    }
+ 
+    if (organizationData.province)
+      getCityData()
+ 
+    return () => setCityData([])
+  }, [organizationData.province])
+ 
+  useEffect(() => {
+    const getDistrictData = (): void => {
+      const provinceData = PROVINCE_DATA.find(
+        (p) => p.province === organizationData.province
+      );
+      const cityData = provinceData?.cities.find(
+        (c) => c.city === organizationData.city
+      );
+   
+      if (cityData) {
+        const districtData: IDistrictData[] = cityData.districts.map((districtName, index) => ({
+          id: districtName,
+          nama: districtName,
+          id_kota: cityData.city,
+        }));
+   
+        setDistrictData(districtData);
+      }
+    };
+   
+ 
+    if (organizationData.city)
+      getDistrictData()
+ 
+    return () => setDistrictData([])
+  }, [organizationData.city])
+
+  /*useEffect(() => {
     const getProvinceData = () => {
       fetch('https://dev.farizdotid.com/api/daerahindonesia/provinsi')
         .then(res => res.json())
@@ -204,7 +278,7 @@ const Organization = () => {
     if (auth.accessToken) {
       router.push('/')
     }
-  }, [router, auth])
+  }, [router, auth])*/
 
   return (
     <>

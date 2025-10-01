@@ -33,7 +33,7 @@ const handler = async(req: NextApiRequest, res: NextApiResponse) => {
           position,
           jobLevel,
           employmentType,
-          category,
+          category:isAuthorize._id,
           skills,
           salary,
           overview,

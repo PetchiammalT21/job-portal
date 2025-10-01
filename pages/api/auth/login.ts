@@ -28,7 +28,7 @@ const handler = async(req: NextApiRequest, res: NextApiResponse) => {
   const refreshToken = generateRefreshToken({ id: user._id })
 
   return res.status(200).json({ 
-    msg: `Authorized as ${user.name}`,
+    msg: `Authorized as ${user.name ? user.name : "admin"}`,
     accessToken,
     refreshToken,
     user: {

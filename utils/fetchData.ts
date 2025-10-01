@@ -16,6 +16,7 @@ export const postDataAPI = async(url: string, data: object, token?: string) => {
       Authorization: `${token}`
     }
   })
+  console.log(res)
 
   return res
 }

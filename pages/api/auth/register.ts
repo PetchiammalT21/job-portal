@@ -11,6 +11,7 @@ const handler = async(req: NextApiRequest, res: NextApiResponse) => {
   if (req.method !== 'POST')
     return res.status(405).json({ msg: `${req.method} method not allowed for this endpoint.` })
 
+
   const {
     name,
     email,
@@ -28,6 +29,7 @@ const handler = async(req: NextApiRequest, res: NextApiResponse) => {
     address,
     description
   } = req.body
+  console.log(req.body)
   
   if (role === 'jobseeker') {
     if (!name || !email || !password)
@@ -51,11 +53,14 @@ const handler = async(req: NextApiRequest, res: NextApiResponse) => {
       password: passwordHash,
       role: 'jobseeker'
     }
+    console.log("user",user)
 
     const token = generateActivationToken(user)
     const url = `${process.env.CLIENT_URL}/activate/${token}`
+   
+   let result=await sendEmail(email, 'Account Activation', url)
+   console.log(result);
 
-    sendEmail(email, 'Account Activation', url)
 
     return res.status(200).json({ msg: `An account activation link has been sent to ${email}` })
   } else if (role === 'organization') {

@@ -19,7 +19,7 @@ const JobCard = ({
   id,
   logo,
   organization,
-  province,
+ province,
   city,
   title,
   type,
@@ -27,12 +27,12 @@ const JobCard = ({
   salary,
   salaryType
 }: IProps) => {
-  const [provinceDetail, setProvinceDetail] = useState('')
+ /* const [provinceDetail, setProvinceDetail] = useState('')
   const [cityDetail, setCityDetail] = useState('')
-
+*/
   const router = useRouter()
 
-  useEffect(() =>{ 
+/*  useEffect(() =>{ 
     const getProvinceData = () => {
       fetch(`https://dev.farizdotid.com/api/daerahindonesia/provinsi/${province}`)
         .then(res => res.json())
@@ -51,7 +51,7 @@ const JobCard = ({
 
     getCityData()
   }, [city])
-
+*/
   return (
     <div onClick={() => router.push(`/job/${id}`)} className='hover:border-2 border hover:border-[#504ED7] border-gray-200 shadow-md p-5 hover:scale-105 rounded-md transition-[transform] cursor-pointer'>
       <div className='flex items-center gap-2'>
@@ -60,7 +60,7 @@ const JobCard = ({
         </div>
         <div>
           <h1 className='font-medium'>{organization}</h1>
-          <p className='mt-2 text-xs text-gray-500'>{provinceDetail}, {cityDetail}</p>
+         <p className='mt-2 text-xs text-gray-500'>{province}, {city}</p>
         </div>
       </div>
       <div className='mb-10 mt-6'>

@@ -19,7 +19,7 @@ const JobCard = ({ item, isApplied, status, appliedAt }: IProps) => {
     router.push(`/job/${item?._id}`)
   }
 
-  useEffect(() =>{ 
+/*  useEffect(() =>{ 
     const getProvinceData = () => {
       fetch(`https://dev.farizdotid.com/api/daerahindonesia/provinsi/${item?.organization?.user.province}`)
         .then(res => res.json())
@@ -28,7 +28,7 @@ const JobCard = ({ item, isApplied, status, appliedAt }: IProps) => {
 
     getProvinceData()
   }, [item?.organization?.user.province])
-
+`*/
   return (
     <div onClick={handleClick} className='bg-white rounded-md border border-gray-200 p-5 cursor-pointer'>
       <div className='flex items-center gap-3 mb-7'>
@@ -37,7 +37,7 @@ const JobCard = ({ item, isApplied, status, appliedAt }: IProps) => {
         </div>
         <div>
           <p className='text-[#504ED7] text-lg'>{item?.position}</p>
-          <p className='mt-1 text-xs'>{item?.organization?.user.name}</p>
+          <p className='mt-1 text-xs'>{item?.organization?.user?.name}</p>
         </div>
       </div>
       <div className='flex items-center gap-3'>
@@ -66,7 +66,8 @@ const JobCard = ({ item, isApplied, status, appliedAt }: IProps) => {
           }
         </p>
       </div>
-      <p className='mt-4 font-medium'>{province}</p>
+      <p className='mt-4 font-medium'>{item?.organization?.user?.province}</p>
+      <p className='mt-4 font-medium'>{item?.organization?.user?.city}</p>
       <div className='flex md:flex-row flex-col md:items-center md:justify-between'>
         {
           isApplied

@@ -71,7 +71,7 @@ export interface IRegister extends IUserLogin {
 }
 
 export interface IProvinceData {
-  id: number
+  id: string
   nama: string
 }
 

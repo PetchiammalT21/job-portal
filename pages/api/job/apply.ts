@@ -27,7 +27,7 @@ const handler = async(req: NextApiRequest, res: NextApiResponse) => {
   if (!findJobseeker)
     return res.status(404).json({ msg: `Jobseeker with user ID ${userId} not found.` })
 
-  const isAppliedBefore = await JobsApplied.findOne({ job, user: userId, status: { $ne: 'rejected' } })
+  const isAppliedBefore = await JobsApplied.findOne({ job, jobseeker:findJobseeker._id, status: { $ne: 'rejected' } })
   if (isAppliedBefore)
     return res.status(400).json({ msg: 'Job has been applied before.' })
 

@@ -35,6 +35,7 @@ const Jobseeker = () => {
   const handleSubmit = async(e: FormSubmit) => {
     e.preventDefault()
     
+    
     if (!userData.name) {
       return dispatch({
         type: 'alert/alert',
@@ -83,7 +84,7 @@ const Jobseeker = () => {
         payload: { error: 'Password confirmation should be matched.' }
       })
     }
-
+    console.log("data",userData)
     register({ ...userData, role: 'jobseeker' }, [], dispatch)
   }
 
